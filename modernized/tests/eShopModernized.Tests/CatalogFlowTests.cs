@@ -5,11 +5,11 @@ using Xunit;
 
 namespace eShopModernized.Tests;
 
-public class CatalogFlowTests : IClassFixture<WebApplicationFactory<Program>>
+public class CatalogFlowTests : IClassFixture<CustomWebApplicationFactory>
 {
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly CustomWebApplicationFactory _factory; // isolated temp DB per fixture (was a shared bin-folder DB)
 
-    public CatalogFlowTests(WebApplicationFactory<Program> factory)
+    public CatalogFlowTests(CustomWebApplicationFactory factory)
     {
         _factory = factory;
     }
@@ -90,10 +90,12 @@ public class CatalogFlowTests : IClassFixture<WebApplicationFactory<Program>>
             ["MaxStockThreshold"] = "6",
             ["OnReorder"] = "false"
         }));
-        Assert.True(create.StatusCode == HttpStatusCode.Redirect || create.StatusCode == HttpStatusCode.OK);
+        // Tightened in 001 (FR-009): the generated assertion accepted 200 OR redirect, which hid a defect where
+        // every valid create was silently rejected. A valid create MUST redirect (legacy behaviour).
+        Assert.Equal(HttpStatusCode.Redirect, create.StatusCode);
 
         var editGet = await client.GetAsync("/Catalog/Edit/1");
-        Assert.True(editGet.StatusCode == HttpStatusCode.OK || editGet.StatusCode == HttpStatusCode.NotFound);
+        Assert.Equal(HttpStatusCode.OK, editGet.StatusCode);
 
         if (editGet.StatusCode == HttpStatusCode.OK)
         {
@@ -113,7 +115,7 @@ public class CatalogFlowTests : IClassFixture<WebApplicationFactory<Program>>
                 ["MaxStockThreshold"] = "7",
                 ["OnReorder"] = "true"
             }));
-            Assert.True(edit.StatusCode == HttpStatusCode.Redirect || edit.StatusCode == HttpStatusCode.OK);
+            Assert.Equal(HttpStatusCode.Redirect, edit.StatusCode);
         }
 
         var deleteGet = await client.GetAsync("/Catalog/Delete/1");

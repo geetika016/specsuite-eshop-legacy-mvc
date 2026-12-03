@@ -1,0 +1,147 @@
+{
+  "label": "modern",
+  "baseUrl": "http://localhost:5082",
+  "timestampUtc": "2026-12-03T13:03:16.3139157Z",
+  "passed": 22,
+  "total": 23,
+  "cases": [
+    {
+      "id": "home",
+      "description": "GET / renders the catalog list with seeded items",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "paging",
+      "description": "GET /Catalog/Index?pageSize=5&pageIndex=1 returns page 2",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "details",
+      "description": "GET /Catalog/Details/1 shows item 1 with price 19.50",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "details-404",
+      "description": "GET /Catalog/Details/<unknown> returns 404",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "id": "details-400",
+      "description": "GET /Catalog/Details without id returns 400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "id": "picture",
+      "description": "GET /items/1/pic returns a PNG image",
+      "pass": true,
+      "detail": "status=200 type=image/png"
+    },
+    {
+      "id": "api-brands",
+      "description": "GET /api/brands returns the 5 brands as JSON",
+      "pass": true,
+      "detail": "status=200 count=5"
+    },
+    {
+      "id": "api-brand",
+      "description": "GET /api/brands/2 returns the .NET brand",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "api-brand-404",
+      "description": "GET /api/brands/999 returns 404",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "id": "api-brand-delete",
+      "description": "DELETE /api/brands/2 returns 200 (demo: nothing deleted)",
+      "pass": false,
+      "detail": "status=409"
+    },
+    {
+      "id": "api-brand-delete-noop",
+      "description": "Brand 2 still exists after DELETE",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "api-unrouted",
+      "description": "GET /api is not routed in the legacy app (404) - dead \"Hello World\" controller",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "id": "api-files",
+      "description": "GET /api/files returns a brand export payload",
+      "pass": true,
+      "detail": "status=200 type=application/octet-stream"
+    },
+    {
+      "id": "create-form",
+      "description": "GET /Catalog/Create renders the form with brand/type lists",
+      "pass": true,
+      "detail": "status=200 antiforgery=True"
+    },
+    {
+      "id": "create-invalid",
+      "description": "POST /Catalog/Create with no name / negative price is rejected and re-shows the form",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "create",
+      "description": "POST /Catalog/Create redirects back to the list",
+      "pass": true,
+      "detail": "status=302 location=/"
+    },
+    {
+      "id": "create-visible",
+      "description": "Created item appears in the paged list",
+      "pass": true,
+      "detail": "id=13"
+    },
+    {
+      "id": "edit-form",
+      "description": "GET /Catalog/Edit/13 renders the edit form",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "edit",
+      "description": "POST /Catalog/Edit/13 redirects back to the list",
+      "pass": true,
+      "detail": "status=302"
+    },
+    {
+      "id": "edit-persisted",
+      "description": "Edited price 45.67 is persisted",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "delete-form",
+      "description": "GET /Catalog/Delete/13 renders the confirmation",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "delete",
+      "description": "POST /Catalog/Delete/13 redirects back to the list",
+      "pass": true,
+      "detail": "status=302"
+    },
+    {
+      "id": "delete-persisted",
+      "description": "Deleted item now returns 404",
+      "pass": true,
+      "detail": "status=404"
+    }
+  ]
+}

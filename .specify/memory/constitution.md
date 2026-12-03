@@ -101,4 +101,4 @@ to the spec without rewriting it.
 - Reviewers check compliance on every PR. Deviations from Principle I need an explicit,
   human-approved entry in a feature spec.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-03
+**Version**: 1.1.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-03

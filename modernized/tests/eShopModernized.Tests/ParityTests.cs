@@ -89,10 +89,11 @@ public class ParityTests : IClassFixture<CustomWebApplicationFactory>
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/brands/2")).StatusCode);
     }
 
-    [Fact] // FR-003a (approved deviation D-1)
+    [Fact] // FR-003a (approved deviation D-1); isolated app instance because it mutates data
     public async Task Deleting_an_unused_brand_removes_it()
     {
-        var client = Client();
+        await using var isolated = new CustomWebApplicationFactory();
+        var client = isolated.CreateClient();
         Assert.Equal(HttpStatusCode.OK, (await client.DeleteAsync("/api/brands/4")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/brands/4")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await client.DeleteAsync("/api/brands/999")).StatusCode);
