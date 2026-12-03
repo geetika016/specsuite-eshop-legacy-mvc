@@ -13,6 +13,10 @@
   are read-only reference material. Changes go to `modernized/`, `tests/`, `scripts/` and `specs/`.
 - Every requirement in a feature spec MUST cite its evidence in `spec/spec.yaml`, as a line or a
   `$ref`, or in `legacy/` as file and symbol.
+- **Precedence when sources conflict:** observed legacy behaviour (`evidence/legacy/legacy-probe.json`,
+  produced by running the legacy app in CI) outranks a statement in the recovered spec. The
+  recovered spec is an AI-generated draft. Each conflict MUST be recorded as a *spec correction*
+  in the feature spec, with the evidence and root cause, and approved by a human.
 
 Rationale: SpecSuite recovered the spec from the legacy app. A spec that drifts from the code it
 governs is worthless, so the code is corrected to the spec, not the other way round.
