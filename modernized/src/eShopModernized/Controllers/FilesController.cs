@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace eShopModernized.Controllers;
 
 [ApiController]
-[Route("webapi/[controller]")]
+[Route("api/[controller]")]
 public class FilesController(ICatalogService service) : ControllerBase
 {
     [HttpGet]

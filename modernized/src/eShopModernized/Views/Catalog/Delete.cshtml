@@ -4,6 +4,7 @@
 <body>
 <h1>Delete</h1>
 <div>@Model.Name</div>
+<div>Price: @Model.Price.ToString("0.00")</div>
 <form asp-action="Delete" method="post">
     @Html.AntiForgeryToken()
     <input type="hidden" asp-for="Id" />

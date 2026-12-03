@@ -12,4 +12,6 @@ public interface ICatalogService
     Task CreateCatalogItemAsync(CatalogItem catalogItem);
     Task UpdateCatalogItemAsync(CatalogItem catalogItem);
     Task RemoveCatalogItemAsync(CatalogItem catalogItem);
+    bool IsBrandInUse(int brandId);
+    Task RemoveCatalogBrandAsync(CatalogBrand brand);
 }

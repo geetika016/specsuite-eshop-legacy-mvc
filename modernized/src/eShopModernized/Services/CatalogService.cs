@@ -54,4 +54,12 @@ public class CatalogService(CatalogContext db, CatalogItemIdGenerator indexGener
         db.CatalogItems.Remove(catalogItem);
         await db.SaveChangesAsync();
     }
+
+    public bool IsBrandInUse(int brandId) => db.CatalogItems.Any(i => i.CatalogBrandId == brandId);
+
+    public async Task RemoveCatalogBrandAsync(CatalogBrand brand)
+    {
+        db.CatalogBrands.Remove(brand);
+        await db.SaveChangesAsync();
+    }
 }

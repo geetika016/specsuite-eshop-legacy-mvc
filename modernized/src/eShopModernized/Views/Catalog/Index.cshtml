@@ -22,7 +22,7 @@
             <td>@item.Name</td>
             <td>@item.CatalogBrand.Brand</td>
             <td>@item.CatalogType.Type</td>
-            <td>@item.Price</td>
+            <td>@item.Price.ToString("0.00")</td>
             <td>@item.PictureUri</td>
             <td>
                 <a asp-action="Details" asp-route-id="@item.Id">Details</a>
@@ -33,5 +33,11 @@
     }
     </tbody>
 </table>
+@* Legacy pager (FR-007): legacy/src/eShopLegacyMVC/Views/Catalog/Index.cshtml *@
+<nav class="esh-pager">
+    <a asp-action="Index" asp-route-pageSize="@Model.ItemsPerPage" asp-route-pageIndex="@(Model.ActualPage - 1)" class="esh-pager-item@(Model.ActualPage > 0 ? "" : " esh-pager-item--hidden")">Previous</a>
+    <span class="esh-pager-item">Showing @Model.ItemsPerPage of @Model.TotalItems products - Page @(Model.ActualPage + 1) - @Model.TotalPages</span>
+    <a asp-action="Index" asp-route-pageSize="@Model.ItemsPerPage" asp-route-pageIndex="@(Model.ActualPage + 1)" class="esh-pager-item@(Model.ActualPage < Model.TotalPages - 1 ? "" : " esh-pager-item--hidden")">Next</a>
+</nav>
 </body>
 </html>
