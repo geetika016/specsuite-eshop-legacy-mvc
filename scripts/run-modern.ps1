@@ -39,7 +39,7 @@ $summary.webProject = if ($web) { $web.FullName.Substring($Root.Length) } else {
 if ($web -and $summary.buildExit -eq 0) {
   $env:ASPNETCORE_URLS = "http://localhost:$Port"; $env:ASPNETCORE_ENVIRONMENT = 'Development'; $env:DOTNET_ENVIRONMENT = 'Development'
   $out = Join-Path $Evidence 'modern-run.log'
-  $proc = Start-Process dotnet -ArgumentList 'run', '--project', $web.FullName, '-c', 'Release', '--no-build', '--urls', "http://localhost:$Port" `
+  $proc = Start-Process dotnet -ArgumentList 'run', '--project', "`"$($web.FullName)`"", '-c', 'Release', '--no-build', '--urls', "http://localhost:$Port" `
     -WorkingDirectory $web.DirectoryName -RedirectStandardOutput $out -RedirectStandardError "$out.err" -PassThru
   $ok = $false
   for ($i = 0; $i -lt 40 -and -not $ok; $i++) {
